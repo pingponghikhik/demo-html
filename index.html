@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo List</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      background: #f8f9fa;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    input[type="text"] {
+      width: 80%;
+      padding: 8px;
+      margin-right: 10px;
+    }
+
+    button {
+      padding: 8px 12px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    ul, ol {
+      margin-top: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    li:hover {
+      text-decoration: underline;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1 id="test">Danh sách công việc</h1>
+
+    <form id="todoForm">
+      <input type="text" id="taskInput" placeholder="Nhập công việc..." required />
+      <button type="submit">Thêm</button>
+    </form>
+
+    <h2>🟢 Chưa hoàn thành (ul):</h2>
+    <ul id="todoList"></ul>
+
+    <h2>✅ Đã hoàn thành (ol):</h2>
+    <ol id="doneList"></ol>
+  </div>
+
+  <script>
+    const todoForm = document.getElementById('todoForm');
+    const taskInput = document.getElementById('taskInput');
+    const todoList = document.getElementById('todoList');
+    const doneList = document.getElementById('doneList');
+    const testElement = document.getElementById('test');
+
+    todoForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      testElement.textContent = taskInput.value.trim();
+      const task = taskInput.value.trim();
+      if (task === '') return;
+
+      const li = document.createElement('li');
+      li.textContent = task;
+
+      // Khi bấm vào task, chuyển sang "đã hoàn thành"
+      li.addEventListener('click', function () {
+        todoList.removeChild(li);
+
+        const doneItem = document.createElement('li');
+        doneItem.textContent = li.textContent;
+        doneItem.classList.add('done');
+        doneList.appendChild(doneItem);
+      });
+
+      todoList.appendChild(li);
+      taskInput.value = '';
+    });
+  </script>
+</body>
+</html>
